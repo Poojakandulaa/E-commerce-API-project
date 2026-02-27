@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>E-Commerce API Project</title>
+
+<style>
+
+body{
+font-family: Arial;
+background-color:#f2f2f2;
+text-align:center;
+margin:0;
+}
+
+h1{
+background-color:black;
+color:white;
+padding:15px;
+}
+
+#products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+}
+
+.card{
+background:white;
+width:220px;
+padding:15px;
+border-radius:10px;
+}
+
+.card img{
+width:150px;
+height:150px;
+}
+
+button{
+padding:8px 15px;
+background-color:green;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:10px;
+}
+
+#cart{
+margin-top:20px;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Online Store (API Project)</h1>
+
+<h2>Cart Total: ₹ <span id="total">0</span></h2>
+
+<div id="products"></div>
+
+<script>
+
+let total = 0;
+
+function addToCart(price){
+total += price;
+document.getElementById("total").innerHTML =
+Math.round(total);
+}
+
+
+fetch("https://fakestoreapi.com/products")
+
+.then(response => response.json())
+
+.then(data => {
+
+let productsHTML="";
+
+data.forEach(product => {
+
+productsHTML += `
+
+<div class="card">
+
+<img src="${product.image}">
+
+<h4>${product.title}</h4>
+
+<p>₹ ${Math.round(product.price*80)}</p>
+
+<button onclick="addToCart(${product.price*80})">
+
+Add to Cart
+
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("products").innerHTML =
+productsHTML;
+
+});
+
+</script>
+
+</body>
+
+</html>
